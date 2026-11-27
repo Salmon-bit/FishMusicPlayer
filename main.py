@@ -138,7 +138,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             QMessageBox.critical(
                 self,
                 'Ошибка',
-                "Такого плейлиста не сущетсвует в системе"
+                "Такого плейлиста не существует в системе"
             )
 
     def open_file(self, **kwargs):
