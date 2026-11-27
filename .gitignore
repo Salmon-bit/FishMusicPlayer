@@ -6,3 +6,5 @@ build
 *.pyc
 .idea
 .vscode
+*.db
+*.fmpl*

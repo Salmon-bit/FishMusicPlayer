@@ -41,7 +41,7 @@
          <string>Fish Music Player</string>
         </property>
         <property name="alignment">
-         <set>Qt::AlignCenter</set>
+         <set>Qt::AlignmentFlag::AlignCenter</set>
         </property>
        </widget>
       </item>
@@ -50,12 +50,12 @@
         <item>
          <layout class="QVBoxLayout" name="playlist_layout">
           <item>
-           <widget class="QLineEdit" name="platlist_edit">
+           <widget class="QLineEdit" name="playlist_edit">
             <property name="text">
-             <string>КИНО</string>
+             <string/>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -75,8 +75,8 @@
               <rect>
                <x>0</x>
                <y>0</y>
-               <width>310</width>
-               <height>367</height>
+               <width>165</width>
+               <height>348</height>
               </rect>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_4">
@@ -95,8 +95,7 @@
                <string/>
               </property>
               <property name="icon">
-               <iconset theme="media-playlist-repeat">
-                <normaloff>.</normaloff>.</iconset>
+               <iconset theme="media-playlist-repeat"/>
               </property>
               <property name="checkable">
                <bool>true</bool>
@@ -121,8 +120,7 @@
                <string/>
               </property>
               <property name="icon">
-               <iconset theme="media-playlist-shuffle">
-                <normaloff>.</normaloff>.</iconset>
+               <iconset theme="media-playlist-shuffle"/>
               </property>
               <property name="checkable">
                <bool>true</bool>
@@ -154,10 +152,10 @@
            </sizepolicy>
           </property>
           <property name="frameShape">
-           <enum>QFrame::StyledPanel</enum>
+           <enum>QFrame::Shape::StyledPanel</enum>
           </property>
           <property name="frameShadow">
-           <enum>QFrame::Raised</enum>
+           <enum>QFrame::Shadow::Raised</enum>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_6">
            <item>
@@ -165,7 +163,7 @@
              <item>
               <spacer name="verticalSpacer_2">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -181,7 +179,7 @@
                 <string/>
                </property>
                <property name="alignment">
-                <set>Qt::AlignCenter</set>
+                <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
@@ -203,7 +201,7 @@
                 <string>?</string>
                </property>
                <property name="alignment">
-                <set>Qt::AlignCenter</set>
+                <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
@@ -225,14 +223,14 @@
                 <string>? - ?</string>
                </property>
                <property name="alignment">
-                <set>Qt::AlignCenter</set>
+                <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item>
               <spacer name="verticalSpacer">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -251,10 +249,10 @@
                 </sizepolicy>
                </property>
                <property name="frameShape">
-                <enum>QFrame::StyledPanel</enum>
+                <enum>QFrame::Shape::StyledPanel</enum>
                </property>
                <property name="frameShadow">
-                <enum>QFrame::Raised</enum>
+                <enum>QFrame::Shadow::Raised</enum>
                </property>
                <layout class="QHBoxLayout" name="horizontalLayout_3">
                 <item>
@@ -269,7 +267,7 @@
                   <item>
                    <widget class="QSlider" name="songProgress">
                     <property name="orientation">
-                     <enum>Qt::Horizontal</enum>
+                     <enum>Qt::Orientation::Horizontal</enum>
                     </property>
                    </widget>
                   </item>
@@ -285,11 +283,7 @@
              <item>
               <widget class="QPushButton" name="prev_btn">
                <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="media-skip-backward">
-                 <normaloff>.</normaloff>.</iconset>
+                <string>|&lt;&lt;</string>
                </property>
                <attribute name="buttonGroup">
                 <string notr="true">control_buttons_group</string>
@@ -299,11 +293,7 @@
              <item>
               <widget class="QPushButton" name="move_backwards">
                <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="media-seek-backward">
-                 <normaloff>.</normaloff>.</iconset>
+                <string>&lt;&lt;</string>
                </property>
                <attribute name="buttonGroup">
                 <string notr="true">control_buttons_group</string>
@@ -313,11 +303,7 @@
              <item>
               <widget class="QPushButton" name="play_pause_btn">
                <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="media-playback-start">
-                 <normaloff>.</normaloff>.</iconset>
+                <string>&gt;</string>
                </property>
                <attribute name="buttonGroup">
                 <string notr="true">control_buttons_group</string>
@@ -327,11 +313,7 @@
              <item>
               <widget class="QPushButton" name="move_towards">
                <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="media-seek-forward">
-                 <normaloff>.</normaloff>.</iconset>
+                <string>&gt;&gt;</string>
                </property>
                <attribute name="buttonGroup">
                 <string notr="true">control_buttons_group</string>
@@ -341,11 +323,7 @@
              <item>
               <widget class="QPushButton" name="next_btn">
                <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset theme="media-skip-forward">
-                 <normaloff>.</normaloff>.</iconset>
+                <string>&gt;&gt;|</string>
                </property>
                <attribute name="buttonGroup">
                 <string notr="true">control_buttons_group</string>
@@ -369,7 +347,7 @@
      <x>0</x>
      <y>0</y>
      <width>655</width>
-     <height>22</height>
+     <height>30</height>
     </rect>
    </property>
    <widget class="QMenu" name="fileMenu">
@@ -379,7 +357,6 @@
     <addaction name="openFileAction"/>
     <addaction name="openFolderAction"/>
     <addaction name="newPlaylistAction"/>
-    <addaction name="savePlaylistAction"/>
     <addaction name="openPlaylistAction"/>
    </widget>
    <widget class="QMenu" name="playlistMenu">
@@ -388,7 +365,6 @@
     </property>
     <addaction name="addFileToPlaylist"/>
     <addaction name="addFolderToPlaylist"/>
-    <addaction name="openFolderAsPlaylist"/>
    </widget>
    <widget class="QMenu" name="programMenu">
     <property name="title">
@@ -406,8 +382,7 @@
   </widget>
   <action name="openFileAction">
    <property name="icon">
-    <iconset theme="document-open">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-open"/>
    </property>
    <property name="text">
     <string>Открыть файл</string>
@@ -418,8 +393,7 @@
   </action>
   <action name="openFolderAction">
    <property name="icon">
-    <iconset theme="folder">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="folder"/>
    </property>
    <property name="text">
     <string>Открыть папку</string>
@@ -430,8 +404,7 @@
   </action>
   <action name="addFileToPlaylist">
    <property name="icon">
-    <iconset theme="emblem-favorite">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="emblem-favorite"/>
    </property>
    <property name="text">
     <string>Добавить файл в плейлист</string>
@@ -442,8 +415,7 @@
   </action>
   <action name="addFolderToPlaylist">
    <property name="icon">
-    <iconset theme="emblem-favorite">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="emblem-favorite"/>
    </property>
    <property name="text">
     <string>Добавить папку в плейлист</string>
@@ -454,8 +426,7 @@
   </action>
   <action name="openFolderAsPlaylist">
    <property name="icon">
-    <iconset theme="folder-open">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="folder-open"/>
    </property>
    <property name="text">
     <string>Открыть папку как плейлист</string>
@@ -466,8 +437,7 @@
   </action>
   <action name="newPlaylistAction">
    <property name="icon">
-    <iconset theme="document-new">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-new"/>
    </property>
    <property name="text">
     <string>Новый плейлист</string>
@@ -478,8 +448,7 @@
   </action>
   <action name="savePlaylistAction">
    <property name="icon">
-    <iconset theme="document-save">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-save"/>
    </property>
    <property name="text">
     <string>Сохранить плейлист</string>
@@ -490,20 +459,18 @@
   </action>
   <action name="openPlaylistAction">
    <property name="icon">
-    <iconset theme="document-open">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="document-open"/>
    </property>
    <property name="text">
     <string>Открыть плейлист</string>
    </property>
    <property name="shortcut">
-    <string>Ctrl+O</string>
+    <string>Ctrl+Alt+O</string>
    </property>
   </action>
   <action name="licenseAction">
    <property name="icon">
-    <iconset theme="dialog-information">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="dialog-information"/>
    </property>
    <property name="text">
     <string>Лицензия</string>
@@ -514,8 +481,7 @@
   </action>
   <action name="developersAction">
    <property name="icon">
-    <iconset theme="preferences-other">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="preferences-other"/>
    </property>
    <property name="text">
     <string>Создатели</string>
@@ -526,8 +492,7 @@
   </action>
   <action name="manualAction">
    <property name="icon">
-    <iconset theme="help-about">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="help-about"/>
    </property>
    <property name="text">
     <string>Справка</string>
@@ -538,8 +503,7 @@
   </action>
   <action name="exitAction">
    <property name="icon">
-    <iconset theme="application-exit">
-     <normaloff>.</normaloff>.</iconset>
+    <iconset theme="application-exit"/>
    </property>
    <property name="text">
     <string>Выход</string>
@@ -552,11 +516,11 @@
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="control_buttons_group"/>
   <buttongroup name="playlist_buttons_group">
    <property name="exclusive">
     <bool>false</bool>
    </property>
   </buttongroup>
+  <buttongroup name="control_buttons_group"/>
  </buttongroups>
 </ui>
