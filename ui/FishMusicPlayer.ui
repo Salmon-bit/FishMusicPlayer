@@ -90,7 +90,7 @@
           <item>
            <layout class="QHBoxLayout" name="playlist_buttons_layout">
             <item>
-             <widget class="QPushButton" name="shuffle_btn">
+             <widget class="QPushButton" name="repeat_btn">
               <property name="text">
                <string/>
               </property>
@@ -115,7 +115,7 @@
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="repeat_btn">
+             <widget class="QPushButton" name="shuffle_btn">
               <property name="text">
                <string/>
               </property>

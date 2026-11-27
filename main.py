@@ -1,4 +1,5 @@
 import os
+import random
 import sys
 import sqlite3
 
@@ -24,6 +25,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.player = QMediaPlayer()
         self.audio = QAudioOutput()
         self.player.setAudioOutput(self.audio)
+        self.cur_playlist = []
+        self.shuffle = False
 
         self.audio.setVolume(volume)
 
@@ -40,11 +43,75 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         #  Bind buttons
         self.play_pause_btn.clicked.connect(self.play_pause)
+        self.move_backwards.clicked.connect(self.rollback)
+        self.move_towards.clicked.connect(self.towards)
+        self.next_btn.clicked.connect(self.next_song)
+        self.prev_btn.clicked.connect(self.prev_song)
+        self.shuffle_btn.clicked.connect(self.set_shuffle)
 
         #  Bind player events
         self.player.metaDataChanged.connect(self.on_meta_changed)
         self.player.positionChanged.connect(self.on_position_changed)
 
+    def set_shuffle(self):
+        self.shuffle = not self.shuffle
+
+    def rollback(self):
+        self.player.setPosition(max(0, self.player.position() - 5000))
+
+    def towards(self):
+        self.player.setPosition(min(self.player.duration(), self.player.position() + 5000))
+
+    def next_song(self):
+        song = self.player.source().toLocalFile()
+        song_index = -1
+
+        if self.shuffle:
+            print("Random Shuffle")
+            while (rand_index := random.randint(0, len(self.cur_playlist) - 1)) == self.cur_playlist.index(song):
+                continue
+            self.player.setSource(QUrl.fromLocalFile(self.cur_playlist[rand_index]))
+            self.player.play()
+            return
+
+        print(self.cur_playlist)
+        if len(self.cur_playlist) >= 2:
+            song_index = self.cur_playlist.index(song)
+            print(song_index)
+
+            if song_index + 1 > len(self.cur_playlist) - 1:
+                next_song = self.cur_playlist[0]
+            else:
+                next_song = self.cur_playlist[song_index + 1]
+
+            self.player.setSource(QUrl.fromLocalFile(next_song))
+            self.player.play()
+        else:
+            return
+
+    def prev_song(self):
+        song = self.player.source().toLocalFile()
+        song_index = -1
+
+        if self.shuffle_btn.isChecked():
+            self.player.setSource(QUrl.fromLocalFile(self.cur_playlist[random.randint(0, len(self.cur_playlist) - 1)]))
+            self.player.play()
+            return
+
+        print(self.cur_playlist)
+        if len(self.cur_playlist) >= 2:
+            song_index = self.cur_playlist.index(song)
+            print(song_index)
+
+            if song_index - 1 < 0:
+                next_song = self.cur_playlist[-1]
+            else:
+                next_song = self.cur_playlist[song_index - 1]
+
+            self.player.setSource(QUrl.fromLocalFile(next_song))
+            self.player.play()
+        else:
+            return
 
     def play_pause(self):
         if self.player.isPlaying():
@@ -195,9 +262,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.create_playlist(folder_name, files)
         self.update_playlist_view(folder_name)
+        self.cur_playlist = files
 
     def update_playlist_view(self, playlist_name):
         files = self.get_playlist_files(playlist_name)
+        self.cur_playlist = files
 
         while self.playlist.count():
             item = self.playlist.takeAt(0)
